@@ -8,5 +8,5 @@ import java.util.List;
 
 @Repository
 public interface PerfumeRepository extends JpaRepository<Perfume, Long> {
-    List<Perfume> findByMarca(Long id);
+    List<Perfume> findByMarcaId(Long id);
 }

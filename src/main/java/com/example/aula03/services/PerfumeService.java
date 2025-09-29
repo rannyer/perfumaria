@@ -23,6 +23,6 @@ public class PerfumeService {
         return perfumeRepository.save(perfume);
     }
     public List<Perfume> buscarPorMarca(Long id){
-        return perfumeRepository.findByMarca(id);
+        return perfumeRepository.findByMarcaId(id);
     }
 }
