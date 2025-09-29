@@ -1,5 +1,6 @@
 package com.example.aula03.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
 @Entity

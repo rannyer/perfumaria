@@ -4,6 +4,9 @@ import com.example.aula03.models.Perfume;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 @Repository
 public interface PerfumeRepository extends JpaRepository<Perfume, Long> {
+    List<Perfume> findByMarca(Long id);
 }

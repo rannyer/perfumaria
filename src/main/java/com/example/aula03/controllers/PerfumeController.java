@@ -20,6 +20,10 @@ public class PerfumeController {
     public ResponseEntity<List<Perfume>> pegarTodas(){
         return ResponseEntity.ok(perfumeService.buscarTodos());
     }
+    @GetMapping("/marca/{id}")
+    public ResponseEntity<List<Perfume>> pegarPorMarca(@PathVariable Long id){
+        return ResponseEntity.ok(perfumeService.buscarPorMarca(id));
+    }
     @PostMapping
     public ResponseEntity<Perfume> criarPerfume(@RequestBody Perfume perfume){
         return ResponseEntity.ok(perfumeService.criar(perfume));

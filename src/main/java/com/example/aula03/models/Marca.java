@@ -1,5 +1,7 @@
 package com.example.aula03.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -16,6 +18,7 @@ public class Marca {
     private String nacionalidade;
 
     @OneToMany(mappedBy = "marca")
+    @JsonIgnore()
     private List<Perfume> perfumes;
 
     public Marca() {
