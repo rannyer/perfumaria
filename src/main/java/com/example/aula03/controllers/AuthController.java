@@ -1,7 +1,9 @@
 package com.example.aula03.controllers;
 
 import com.example.aula03.dtos.AuthenticationDTO;
+import com.example.aula03.dtos.LoginResponseDTO;
 import com.example.aula03.dtos.RegisterDTO;
+import com.example.aula03.infra.security.TokenService;
 import com.example.aula03.models.User;
 import com.example.aula03.repositories.UserRepository;
 import org.springframework.http.ResponseEntity;
@@ -21,9 +23,12 @@ public class AuthController {
 
     private final UserRepository userRepository;
 
-    public AuthController(AuthenticationManager authenticationManager, UserRepository userRepository) {
+    private final TokenService tokenService;
+
+    public AuthController(AuthenticationManager authenticationManager, UserRepository userRepository, TokenService tokenService) {
         this.authenticationManager = authenticationManager;
         this.userRepository = userRepository;
+        this.tokenService = tokenService;
     }
 
     @PostMapping("/login")
@@ -31,7 +36,9 @@ public class AuthController {
         var usernamePassword = new UsernamePasswordAuthenticationToken(dto.login(), dto.password());
         var auth = this.authenticationManager.authenticate(usernamePassword);
 
-        return ResponseEntity.ok().build();
+        var token = tokenService.generateToken((User) auth.getPrincipal());
+
+        return ResponseEntity.ok(new LoginResponseDTO(token));
     }
 
     @PostMapping("/register")
