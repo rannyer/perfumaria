@@ -1,6 +1,9 @@
 package com.example.aula03.models;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -10,6 +13,8 @@ import java.util.List;
 
 @Entity
 public class User implements UserDetails {
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
     private String login;
     private String password;
@@ -17,6 +22,13 @@ public class User implements UserDetails {
 
     public User(String id, String login, String password, UserRole role) {
         this.id = id;
+        this.login = login;
+        this.password = password;
+        this.role = role;
+    }
+
+    public User(String login, String password, UserRole role) {
+
         this.login = login;
         this.password = password;
         this.role = role;
