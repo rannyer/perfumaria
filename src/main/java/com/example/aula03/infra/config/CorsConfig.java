@@ -17,8 +17,7 @@ public class CorsConfig {
                 registry.addMapping("/**")
                         .allowedHeaders("*")
                         .allowedMethods("GET","POST","PUT","OPTIONS")
-                        .allowedOrigins("http://localhost:4200")
-                        .allowCredentials(true);
+                        .allowedOrigins("*");
             }
         };
 
